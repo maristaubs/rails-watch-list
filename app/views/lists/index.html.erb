@@ -1,8 +1,35 @@
-<div class="container">
-  <h1>My Watch Lists</h1>
-  <ul>
+<div class="banner">
+  <div class="container text-center">
+    <h1>Save any kind of movie</h1>
+    <p>Make lists, add films and leave a note on why each one matters.</p>
+    <%= link_to "Create a list", new_list_path, class: "btn btn-primary btn-lg" %>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-baseline mb-4">
+    <h2 class="m-0">My lists</h2>
+    <span class="text-secondary"><%= pluralize(@lists.count, "list") %></span>
+  </div>
+
+  <div class="row g-4">
     <% @lists.each do |list| %>
-      <li><%= link_to list.name, list %></li>
+      <% cover = list.movies.first&.poster_url %>
+      <div class="col-12 col-md-6 col-lg-4">
+        <%= link_to list_path(list), class: "list-card", style: ("background-image: url('#{cover}')" if cover) do %>
+          <div class="list-card-info">
+            <h3><%= list.name %></h3>
+            <span><%= pluralize(list.movies.count, "film") %></span>
+          </div>
+        <% end %>
+      </div>
     <% end %>
-  </ul>
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <%= link_to new_list_path, class: "list-card list-card-new" do %>
+        <i class="fa-solid fa-plus fa-lg"></i>
+        New list
+      <% end %>
+    </div>
+  </div>
 </div>

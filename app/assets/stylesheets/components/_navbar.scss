@@ -1,12 +1,14 @@
 .navbar-lewagon {
-  justify-content: space-between;
-  background: white;
-}
+  min-height: 68px;
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
-}
+  .navbar-brand {
+    font-family: $headers-font;
+    font-size: 1.6rem;
+    color: $ink;
+  }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+  .nav-link {
+    color: $ink;
+    font-weight: 500;
+  }
 }

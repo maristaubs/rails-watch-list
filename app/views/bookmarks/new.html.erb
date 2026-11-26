@@ -1,8 +1,15 @@
-<div class="container">
-  <h1>Add a movie to <%= @list.name %></h1>
-  <%= simple_form_for [@list, @bookmark] do |f| %>
-    <%= f.association :movie %>
-    <%= f.input :comment %>
-    <%= f.button :submit, "Add bookmark", class: "btn btn-primary" %>
-  <% end %>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <%= link_to "← Back to #{@list.name}", list_path(@list), class: "text-decoration-none fw-medium" %>
+      <h1 class="mt-3 mb-4">Add a movie to <%= @list.name %></h1>
+      <div class="form-card">
+        <%= simple_form_for [@list, @bookmark] do |f| %>
+          <%= f.association :movie, prompt: "Choose a movie" %>
+          <%= f.input :comment, as: :text, input_html: { rows: 3 }, placeholder: "Why is this movie on the list?" %>
+          <%= f.button :submit, "Add bookmark", class: "btn btn-primary btn-lg" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
