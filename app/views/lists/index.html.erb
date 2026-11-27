@@ -14,7 +14,7 @@
 
   <div class="row g-4">
     <% @lists.each do |list| %>
-      <% cover = list.movies.first&.poster_url %>
+      <% cover = list.photo.attached? ? cl_image_path(list.photo.key, width: 800, height: 600, crop: :fill) : list.movies.first&.poster_url %>
       <div class="col-12 col-md-6 col-lg-4">
         <%= link_to list_path(list), class: "list-card", style: ("background-image: url('#{cover}')" if cover) do %>
           <div class="list-card-info">

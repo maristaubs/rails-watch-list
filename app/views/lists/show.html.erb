@@ -1,4 +1,4 @@
-<% cover = @list.movies.first&.poster_url %>
+<% cover = @list.photo.attached? ? cl_image_path(@list.photo.key, width: 1600, height: 600, crop: :fill) : @list.movies.first&.poster_url %>
 <div class="banner banner-list" style="<%= "background-image: linear-gradient(rgba(20,18,16,.7), rgba(20,18,16,.7)), url('#{cover}')" if cover %>">
   <div class="container">
     <%= link_to "← All lists", lists_path, class: "banner-back" %>
